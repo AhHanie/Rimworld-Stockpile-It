@@ -2,5 +2,6 @@
 <LanguageData>
     <StockpileIt.LoadingLabel>Stockpile It! Loading</StockpileIt.LoadingLabel>
     <StockpileIt.AddToStorage>Add to storage</StockpileIt.AddToStorage>
+    <StockpileIt.AddSelectedItemsToStorage>Add selected items to storage</StockpileIt.AddSelectedItemsToStorage>
     <StockpileIt.NoEligibleStorage>No eligible storage</StockpileIt.NoEligibleStorage>
 </LanguageData>

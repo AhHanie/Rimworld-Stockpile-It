@@ -19,6 +19,16 @@ namespace Stockpile_It_.Patches
                 return true;
             }
 
+            List<object> selectedObjects = Find.Selector.SelectedObjectsListForReading;
+            if (selectedObjects.Count >= 2 && selectedObjects.All(obj => obj is Thing thing && thing.def.category == ThingCategory.Item))
+            {
+                List<Thing> selectedItems = selectedObjects.Cast<Thing>().ToList();
+                FloatMenuOption batchOption = StorageMenuUtility.CreateAddSelectedItemsToStorageOption(selectedItems, Find.CurrentMap);
+                Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption> { batchOption }));
+                current.Use();
+                return false;
+            }
+
             List<Thing> clickedItems = GenUI.ThingsUnderMouse(UI.MouseMapPosition(), 0.8f, TargetingParameters.ForThing())
                 .Where(thing => thing.def.category == ThingCategory.Item)
                 .ToList();
