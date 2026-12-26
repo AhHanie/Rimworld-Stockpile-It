@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Stockpile It</AssemblyName>
+    <RootNamespace>Stockpile_It_</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <FloatSubMenuDll Condition="'$(FloatSubMenuDll)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2864015430\1.7\Assemblies\FloatSubMenu.dll</FloatSubMenuDll>
+    <DebugType Condition="'$(Configuration)' == 'Debug'">embedded</DebugType>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityStubs" HintPath="$(RimWorldDir)\UnityStubs.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(HarmonyDll)" Private="false" />
+    <Reference Include="FloatSubMenu" HintPath="$(FloatSubMenuDll)" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckModReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RimWorldDir)\Assembly-CSharp.dll') Or !Exists('$(RimWorldDir)\UnityStubs.dll')"
+           Text="Set RimWorldDir to a RimWorld 1.7 install containing Assembly-CSharp.dll and UnityStubs.dll." />
+    <Error Condition="!Exists('$(HarmonyDll)')" Text="Set HarmonyDll to the 1.7 Workshop build of 0Harmony.dll." />
+    <Error Condition="!Exists('$(FloatSubMenuDll)')" Text="Set FloatSubMenuDll to the 1.7 Workshop build of FloatSubMenu.dll." />
+  </Target>
+</Project>
